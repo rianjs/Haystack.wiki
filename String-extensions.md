@@ -6,10 +6,10 @@ It's useful in many cryptographic scenarios to have a string comparison that doe
 Internally, the two strings are MD5 hashed, and then compared byte by byte, which is significantly slower than traditional string comparison methods which contain optimizations that bail out after the first character mismatch. In cryptography, slower is usually better, so being slower is a feature, not a bug.
 
 ```csharp
-const string this = "This";
-const string that = "That";
+const string here = "Here";
+const string there = "There";
 
-var areSame = this.ConstantTimeEquals(that);   // false
+var areSame = here.ConstantTimeEquals(there);   // false
 ```
 
 ## Trimming
