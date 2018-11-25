@@ -1,0 +1,28 @@
+`System.String` extension methods.
+
+## Constant time string comparison
+It's useful in many cryptographic scenarios to have a string comparison that doesn't leak information about the strings being compared. This is [because reasons](https://codahale.com/a-lesson-in-timing-attacks/). The BCL doesn't include any constant time string comparison methods, so I've implemented one in Haystack.
+
+Internally, the two strings are MD5 hashed, and then compared byte by byte, which is significantly slower than traditional string comparison methods which contain optimizations that bail out after the first character mismatch. In cryptography, slower is usually better, so being slower is a feature, not a bug.
+
+```csharp
+const string this = "This";
+const string that = "That";
+
+var areSame = this.ConstantTimeEquals(that);   // false
+```
+
+## Trimming
+Trim(subString), TrimStart(subString), TrimEnd(subString)
+These remove the specified `subString` from the start and/or end of a string. There are optional overloads that take a `StringComparison`; otherwise the default is `CurrentCulture`.
+
+Example:
+
+```csharp
+const string trim = "Hello world";
+const string hello = "Hello worldThis is a hello worldHello world";
+
+var trimFront = hello.TrimStart(trim);   // This is a hello worldHello world
+var trimEnd = hello.TrimEnd(trim);       // Hello worldThis is a hello world
+var trimBoth = hello.Trim(trim);         // This is a hello world 
+```
