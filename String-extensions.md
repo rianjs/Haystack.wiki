@@ -13,8 +13,11 @@ var areSame = here.ConstantTimeEquals(there);   // false
 ```
 
 ## Trimming
-Trim(subString), TrimStart(subString), TrimEnd(subString)
-These remove the specified `subString` from the start and/or end of a string. There are optional overloads that take a `StringComparison`; otherwise the default is `CurrentCulture`.
+* `Trim(subString)`
+* `TrimStart(subString)`
+* `TrimEnd(subString)`
+
+These remove the specified `subString` from the start and/or end of a string. There are optional overloads that take a `StringComparison`; otherwise the default is `Ordinal`.
 
 Example:
 
