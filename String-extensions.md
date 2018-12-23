@@ -29,3 +29,12 @@ var trimFront = hello.TrimStart(trim);   // This is a hello worldHello world
 var trimEnd = hello.TrimEnd(trim);       // Hello worldThis is a hello world
 var trimBoth = hello.Trim(trim);         // This is a hello world 
 ```
+
+## Shapes
+### `IsBase64()`
+Perf testing indicates a modulo + regex approach is about 20x faster than using `Convert.FromBase64` and catching the exception.
+
+```csharp
+var validBase64 = "VGhpcyBpcyBhIGJhc2U2NCBlbmNvZGVkIHN0cmluZy4=".IsBase64();  // true
+var inValidBase64 = "VGhpcyBpcyBhIGJhc2U2NCBlbmNvZGVkIHN0cmluZy4".IsBase64();  // false
+```
